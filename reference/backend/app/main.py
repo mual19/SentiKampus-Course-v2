@@ -59,6 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response = await call_next(request)
         elapsed_ms = (perf_counter() - start) * 1000
         response.headers['X-Process-Time-Ms'] = f'{elapsed_ms:.2f}'
+        response.headers['X-Trace-Id'] = request.state.trace_id
         print({
             'path':request.url.path,
             'status': response.status_code,

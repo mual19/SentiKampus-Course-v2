@@ -60,3 +60,15 @@ def test_metrics_and_course_mapping(tmp_path: Path) -> None:
     assert metrics.json()["total_requests"] == 1
     assert len(weeks.json()) == 16
 
+
+def test_invalid_week_returns_422(tmp_path: Path) -> None:
+    with build_client(tmp_path) as client:
+        response = client.post(
+            "/api/v1/predict",
+            json={
+                "text": "Pelayanan akademik sangat membantu",
+                "week": 17,
+            },
+        )
+
+    assert response.status_code == 422
